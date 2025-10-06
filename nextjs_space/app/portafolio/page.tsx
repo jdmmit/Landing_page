@@ -10,61 +10,40 @@ import { useState } from "react";
 const projects = [
   {
     id: 1,
-    title: "Sistema de Gestión de Inventarios",
-    description: "Desarrollo de sistema completo para control de inventarios farmacéuticos con alertas automáticas y reportes en tiempo real.",
+    title: "Hackathon Talento TECH 2025",
+    description: "Proyecto desarrollado durante el Hackathon Talento TECH 2025. Solución innovadora que combina tecnologías emergentes para resolver desafíos del sector tecnológico. Incluye desarrollo full-stack, integración de APIs y optimización de rendimiento.",
     category: "Desarrollo Web",
-    technologies: ["Python", "PostgreSQL", "Flask", "Bootstrap"],
-    icon: <Database className="h-8 w-8" />,
-    color: "bg-blue-500",
+    technologies: ["Python", "JavaScript", "APIs", "Git", "Hackathon"],
+    icon: <Code2 className="h-8 w-8" />,
+    color: "bg-indigo-500",
+    githubUrl: "https://github.com/jdmmit",
+    demoUrl: "#",
   },
   {
     id: 2,
-    title: "Dashboard de Análisis de Ventas",
-    description: "Creación de dashboard interactivo en Power BI para visualización de métricas de ventas y rendimiento de puntos de venta.",
-    category: "Análisis de Datos",
-    technologies: ["Power BI", "Excel", "SQL"],
-    icon: <BarChart3 className="h-8 w-8" />,
-    color: "bg-green-500",
+    title: "APP Citas Médicas",
+    description: "Sistema completo para gestión de citas médicas desarrollado con tecnologías web modernas. Incluye panel de administración, sistema de notificaciones, base de datos optimizada y diseño responsivo para una experiencia de usuario excepcional.",
+    category: "Desarrollo Web",
+    technologies: ["Web Development", "Database", "UI/UX", "JavaScript", "HTML/CSS"],
+    icon: <Database className="h-8 w-8" />,
+    color: "bg-emerald-500",
+    githubUrl: "https://github.com/jdmmit/APP_Citas_Medicas",
+    demoUrl: "#",
   },
   {
     id: 3,
-    title: "Aplicación de Monitoreo de Redes",
-    description: "Herramienta para monitoreo y diagnóstico de redes LAN con visualización de topología y detección de problemas.",
-    category: "Redes",
-    technologies: ["Python", "Tkinter", "Socket", "Matplotlib"],
-    icon: <Network className="h-8 w-8" />,
-    color: "bg-purple-500",
-  },
-  {
-    id: 4,
-    title: "Sistema de Seguridad con IA",
-    description: "Implementación de sistema de detección de amenazas utilizando machine learning y análisis de patrones.",
-    category: "Ciberseguridad",
-    technologies: ["Python", "TensorFlow", "Scikit-learn"],
-    icon: <Shield className="h-8 w-8" />,
-    color: "bg-red-500",
-  },
-  {
-    id: 5,
-    title: "API REST para E-commerce",
-    description: "Desarrollo de API RESTful para plataforma de comercio electrónico con autenticación JWT y gestión de pedidos.",
-    category: "Backend",
-    technologies: ["Node.js", "Express", "MongoDB", "JWT"],
-    icon: <Code2 className="h-8 w-8" />,
-    color: "bg-yellow-500",
-  },
-  {
-    id: 6,
-    title: "Sistema Embebido IoT",
-    description: "Prototipo de sistema IoT para monitoreo ambiental con transmisión de datos en tiempo real a la nube.",
-    category: "IoT",
-    technologies: ["C++", "Arduino", "MQTT", "Firebase"],
-    icon: <Cpu className="h-8 w-8" />,
-    color: "bg-indigo-500",
+    title: "Dashboard de Análisis de Datos con Power BI",
+    description: "Dashboard interactivo para análisis de métricas empresariales desarrollado con Power BI y Python para automatización de datos. Incluye reportes dinámicos, visualizaciones personalizadas y conexión automática a bases de datos SQL para actualización en tiempo real.",
+    category: "Business Intelligence",
+    technologies: ["Power BI", "Python", "SQL", "Data Analysis", "Business Intelligence"],
+    icon: <BarChart3 className="h-8 w-8" />,
+    color: "bg-amber-500",
+    githubUrl: "https://github.com/jdmmit/Dashboard_de_An-lisis_de_Datos_con_Power_BI",
+    demoUrl: "#",
   },
 ];
 
-const categories = ["Todos", "Desarrollo Web", "Análisis de Datos", "Redes", "Ciberseguridad", "Backend", "IoT"];
+const categories = ["Todos", "Desarrollo Web", "Business Intelligence"];
 
 export default function PortafolioPage() {
   const [selectedCategory, setSelectedCategory] = useState("Todos");
@@ -131,7 +110,7 @@ export default function PortafolioPage() {
 
 function ProjectCard({ project }: { project: typeof projects[0] }) {
   return (
-    <div className="group bg-background border rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+    <div className="group bg-background border rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col">
       <div className={`${project.color} p-6 text-white`}>
         <div className="flex items-center justify-between mb-4">
           {project.icon}
@@ -142,12 +121,12 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
         <h3 className="text-xl font-bold mb-2">{project.title}</h3>
       </div>
       
-      <div className="p-6">
-        <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+      <div className="p-6 flex-1 flex flex-col">
+        <p className="text-muted-foreground text-sm mb-4 leading-relaxed flex-1">
           {project.description}
         </p>
         
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 mb-4">
           {project.technologies.map((tech) => (
             <span
               key={tech}
@@ -156,6 +135,22 @@ function ProjectCard({ project }: { project: typeof projects[0] }) {
               {tech}
             </span>
           ))}
+        </div>
+
+        <div className="flex gap-2 pt-4 border-t">
+          <Button asChild variant="default" size="sm" className="flex-1">
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+              <Code2 className="mr-2 h-4 w-4" />
+              Código
+            </a>
+          </Button>
+          {project.demoUrl !== "#" && (
+            <Button asChild variant="outline" size="sm" className="flex-1">
+              <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                Ver Demo
+              </a>
+            </Button>
+          )}
         </div>
       </div>
     </div>

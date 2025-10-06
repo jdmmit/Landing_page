@@ -1,6 +1,7 @@
 
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { ShareButton } from "@/components/share-button";
 import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import { Calendar, User, Eye, Tag, ArrowLeft } from "lucide-react";
@@ -140,21 +141,10 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             <div className="mt-12 pt-8 border-t">
               <h3 className="text-lg font-semibold mb-4">Compartir este artículo</h3>
               <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    if (navigator.share) {
-                      navigator.share({
-                        title: post.title,
-                        text: post.excerpt || post.title,
-                        url: window.location.href,
-                      });
-                    }
-                  }}
-                >
-                  Compartir
-                </Button>
+                <ShareButton 
+                  title={post.title} 
+                  excerpt={post.excerpt || post.title} 
+                />
               </div>
             </div>
           </div>
